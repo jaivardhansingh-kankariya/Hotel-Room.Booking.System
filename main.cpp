@@ -77,8 +77,8 @@ class Room{
 
      //vitrual method for polymorphic tariff calculatios
         virtual double calculateTariff(int nights){
-            int total = baseRate * nights;
-            cout<<total;
+            double total = baseRate * nights;
+            return total;
         }
 
     virtual void displayRoom(){
@@ -111,8 +111,8 @@ class Room{
     }
 
     //check availaibility
-    bool checkAvailaiblity() const{
-            return isAvailable;
+    bool checkAvailability() const{
+         return isAvailable;
     }
 
     //Get Room number
@@ -124,11 +124,82 @@ class Room{
     virtual ~Room(){}
 };
 
-int main(){
-    Guest g(101,"Rahul sharma","9876543210");
+//inherited class 
+class ACRoom : public Room {
+    protected:
+        int acServiceCharge;
+    public:
+        ACRoom(){
+            acServiceCharge = 0;
+        }
+
+        ACRoom(int rNo, double Rate, int acCharge) {
+        roomNo = rNo;
+        baseRate = Rate;
+        acServiceCharge = acCharge;
+        isAvailable = true;
+        hasGuest = false;
+        }
+
+        // tariff charges for ac rooms
+        double calculateTariff(int nights) override {
+            return (baseRate + acServiceCharge) * nights;
+        }
+};
+
+// inherited class from ac room class.
+class suiteRoom : public ACRoom {
+        private:
+            int suiteRoomCharge;
+
+        public:
+
+            suiteRoom(){
+                suiteRoomCharge = 0;
+            }
+
+            suiteRoom(int rNo, double Rate, int acCharge, int suiteCharge) {
+                roomNo = rNo;
+                baseRate = Rate;
+                acServiceCharge = acCharge;
+                suiteRoomCharge = suiteCharge;
+                isAvailable = true;
+                hasGuest = false;
+            }
+        // tariff charges for suite rooms, ac rooms included.
+        double calculateTariff(int nights) override {
+            return (baseRate + acServiceCharge + suiteRoomCharge) * nights;
+}
+};
+
+
+
+int main() {
     Room r(101, 1000);
-    r.bookRoom(g);
-    r.releaseRoom();
-    r.displayRoom();
-    r.calculateTariff(3);
+    ACRoom ac(102, 1000, 200);
+    suiteRoom sr(103, 1000, 200, 500);
+
+    cout << "Normal Room: "
+         << r.calculateTariff(3) << endl;
+
+    cout << "AC Room: "
+         << ac.calculateTariff(3) << endl;
+
+    cout << "Suite Room: "
+         << sr.calculateTariff(3) << endl;
+
+         cout << "\nBooking Test\n";
+
+    Guest g1(101, "Rahul", "9876543210");
+
+        r.bookRoom(g1);
+        r.displayRoom();
+
+        cout << "\nAvailability: "
+            << r.checkAvailability() << endl;
+
+        r.releaseRoom();
+
+        cout << "\nAfter Checkout: "
+            << r.checkAvailability() << endl;
 }
