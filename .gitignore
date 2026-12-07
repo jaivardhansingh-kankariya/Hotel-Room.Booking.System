@@ -1,14 +1,6 @@
-# Compiled executables
-*.exe
-*.out
-hotel
+# Compiled executable
+main.exe
 
 # Object files
 *.o
-
-# IDE files
-.vscode/
-.idea/
-
-# Temporary files
-*.tmp
+*.obj
