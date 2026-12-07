@@ -1,126 +1,155 @@
-# Hotel Room Booking & Tariff Engine
+# Hotel Room Booking System
 
-A C++ console-based OOPS lab project for managing hotel rooms, guest bookings, room tariffs, and checkout invoices.
+A console-based Hotel Room Booking System developed in **C++** as an Object-Oriented Programming (OOPS) lab project.
 
-> **Status:** In development  
-> **Language:** C++  
-> **Project type:** OOPS Lab Project
+The project manages hotel rooms, guest bookings, room-specific tariff calculations, checkout invoices, and booking records. It demonstrates core OOPS concepts through a small, working application.
 
-## Project Overview
+## Features
 
-The goal is to build a hotel room booking system that demonstrates core Object-Oriented Programming concepts in C++.
+- Create and register Normal, AC, and Suite rooms.
+- Store guest details and associate a guest with a booked room.
+- Search for a room using its room number.
+- Display all registered rooms and their availability.
+- Book an available room and reject duplicate bookings.
+- Release a booked room and prevent releasing an already available room.
+- Calculate tariffs according to the room category and number of nights.
+- Generate a checkout invoice with a demonstration GST calculation.
+- Save checkout records to `bookings.txt`.
+- Handle invalid booking-night input using C++ exception handling.
 
-Planned room categories:
+## Room Categories and Tariff Rules
 
-- **Normal Room** – basic room tariff.
-- **AC Room** – base tariff plus AC power charges.
-- **Suite Room** – AC room tariff plus lounge and butler service charges.
+| Room type | Tariff calculation |
+|---|---|
+| Normal Room | Base rate × nights |
+| AC Room | (Base rate + AC service charge) × nights |
+| Suite Room | (Base rate + AC service charge + suite charge) × nights |
 
-## OOPS Concepts
+Example rates used during testing:
 
-The project is intended to demonstrate:
+| Room | Base rate | Additional charges | Three-night tariff |
+|---|---:|---:|---:|
+| Normal (101) | ₹1,000 | None | ₹3,000 |
+| AC (102) | ₹1,000 | AC: ₹200 | ₹3,600 |
+| Suite (103) | ₹1,000 | AC: ₹200, Suite: ₹500 | ₹5,100 |
 
-- Classes and objects
-- Encapsulation
-- Constructors and constructor chaining
-- Multilevel inheritance
-- Function overriding
-- Virtual functions and runtime polymorphism
-- Arrays of objects / base-class pointers
-- Exception handling
-- File handling
+The checkout invoice currently applies **5% GST as a project demonstration rate**. This is a configurable example for the project, not a statement of the tax rate applicable to every real hotel booking.
 
-## Planned Class Structure
+## OOPS Concepts Demonstrated
 
-```text
-Guest
+- **Classes and objects:** `Guest`, `Room`, `ACRoom`, `suiteRoom`, and `Hotel`.
+- **Encapsulation:** Guest data members are private and accessed through public methods.
+- **Inheritance:** `ACRoom` inherits from `Room`; `suiteRoom` inherits from `ACRoom`.
+- **Multilevel inheritance:** `Room → ACRoom → suiteRoom`.
+- **Function overriding:** Derived room classes override `calculateTariff()`.
+- **Runtime polymorphism:** Base-class `Room*` pointers refer to derived room objects and invoke virtual tariff methods.
+- **Constructors:** Default and parameterized constructors initialize objects.
+- **Virtual functions and virtual destructor:** Used in the `Room` base class.
+- **Exception handling:** `try`, `throw`, and `catch` handle invalid night counts.
+- **File handling:** `ofstream` appends checkout details to `bookings.txt`.
 
-Room
-└── ACRoom
-    └── SuiteRoom
+## Class Overview
 
-Hotel
-```
+| Class | Responsibility |
+|---|---|
+| `Guest` | Stores and displays guest details. |
+| `Room` | Stores room details and handles booking, release, availability, and base tariff calculation. |
+| `ACRoom` | Adds an AC service charge and overrides tariff calculation. |
+| `suiteRoom` | Adds a suite charge and overrides tariff calculation. |
+| `Hotel` | Registers rooms, searches rooms, manages bookings and releases, and performs checkout and billing. |
 
-## Current Class Status
-
-| Class | Responsibility | Status |
-|---|---|---|
-| `Guest` | Stores guest ID, name, and phone number | Implemented |
-| `Room` | Stores room details, guest assignment, availability, and base tariff | Implemented |
-| `ACRoom` | Adds AC charges and overrides tariff calculation | Planned |
-| `SuiteRoom` | Adds lounge and butler charges; extends `ACRoom` | Planned |
-| `Hotel` | Manages rooms, bookings, checkout, invoices, and booking records | Planned |
-
-## Current Progress
-
-### Day 1 – Core class design
-
-- [x] Created the `Guest` class.
-- [x] Added private guest data members: `guestId`, `guestName`, and `phone`.
-- [x] Added default and parameterized constructors.
-- [x] Added input and display methods.
-- [x] Added getter methods for guest ID and name.
-- [x] Created the `Room` base class.
-- [x] Added room number, base rate, availability, and current guest data.
-- [x] Added default and parameterized constructors.
-- [x] Added virtual `calculateTariff(int nights)` for future runtime polymorphism.
-- [x] Added room display, booking, release, and availability methods.
-- [x] Added a virtual destructor.
-- [x] Reviewed the room testing checklist.
-
-**Next session:**
-- Test the `Room` class in `main()`.
-- Implement the `ACRoom` derived class.
-- Practise constructor chaining and function overriding.
-
-## Planned Features
-
-- Display all rooms and their availability.
-- Book an available room for a guest.
-- Prevent double booking.
-- Release rooms after checkout.
-- Calculate tariffs according to room category and number of nights.
-- Generate checkout invoices with tax.
-- Handle invalid room numbers and unavailable rooms using exceptions.
-- Save and display booking history using `bookings.txt`.
-
-## Build and Run
-
-Compile using a C++ compiler:
-
-```bash
-g++ main.cpp -o hotel
-```
-
-Run on Windows:
-
-```bash
-hotel.exe
-```
-
-Run on Linux/macOS:
-
-```bash
-./hotel
-```
-
-## Repository Structure
+## Project Files
 
 ```text
 Hotel-Room-Booking-System/
 ├── main.cpp
 ├── README.md
-└── .gitignore
+├── .gitignore
+└── bookings.txt       # Generated/appended when a checkout is completed
 ```
 
-The structure may change as the project grows.
+`bookings.txt` is created by the program when a checkout record is successfully saved.
+
+## Requirements
+
+- A C++ compiler such as `g++`
+- Windows PowerShell, Command Prompt, or another terminal
+
+## Compile and Run
+
+From the project directory:
+
+```bash
+g++ main.cpp -o main.exe
+.\main.exe
+```
+
+On Linux or macOS:
+
+```bash
+g++ main.cpp -o main
+./main
+```
+
+## Verification Performed — 7 December 2026
+
+The integrated test run completed successfully using `g++` and covered:
+
+1. Creating and registering three room types.
+2. Displaying all registered rooms.
+3. Finding a room by room number.
+4. Calculating Normal, AC, and Suite tariffs.
+5. Demonstrating runtime polymorphism through `Room*` pointers.
+6. Creating and displaying guest details.
+7. Booking a room and displaying its guest.
+8. Rejecting a duplicate booking.
+9. Handling a request for a non-existent room.
+10. Checking out an AC room for three nights and generating an invoice.
+11. Rejecting checkout for a room that is already available.
+12. Catching an exception for zero nights.
+13. Releasing a room and checking the final room availability.
+
+### Sample Checkout Invoice
+
+For AC Room 102 for three nights:
+
+```text
+========== HOTEL INVOICE ==========
+Room Number: 102
+Number of Nights: 3
+Room Charges: Rs. 3600.00
+GST (5%): Rs. 180.00
+Final Amount: Rs. 3780.00
+===================================
+Booking record saved.
+Checkout successful. Room released.
+```
 
 ## Development Log
 
-Progress will be updated after each development session, including completed classes, concepts practised, tests performed, and next steps.
+### 5 December 2026
+- Created the initial `Guest` and `Room` classes.
+- Added default and parameterized constructors.
+- Implemented guest detail input and display methods.
+- Implemented room display, booking, release, and availability checks.
 
-## Author
+### 6 December 2026
+- Added `ACRoom` and `suiteRoom` using inheritance.
+- Implemented room-specific tariff calculations through function overriding.
+- Added and tested the virtual tariff function.
 
-**JAIVARDHAN**  
-C++ | Object-Oriented Programming
+### 7 December 2026
+- Implemented the `Hotel` management class.
+- Added room registration, room searching, and display of all rooms.
+- Added booking and release operations through the `Hotel` class.
+- Implemented checkout, tariff calculation, invoice generation, and room release.
+- Added demonstration GST calculation and booking-history file handling.
+- Added exception handling for invalid night counts.
+- Tested runtime polymorphism using base-class pointers.
+- Ran an integrated test covering the main project features successfully.
+
+---
+**Author:** Jaivardhan Singh Rathore
+**Project:** Hotel Room Booking System  
+**Language:** C++  
+**Project type:** OOPS Lab Project
