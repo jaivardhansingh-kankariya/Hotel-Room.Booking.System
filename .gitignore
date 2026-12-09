@@ -1,6 +1,9 @@
-# Compiled executable
-main.exe
+# Executable files
+*.exe
 
 # Object files
 *.o
 *.obj
+
+# Generated booking records
+bookings.txtgit status

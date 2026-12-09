@@ -196,7 +196,7 @@ class Hotel{
                 }
             }
 
-        // parameter takes a pointer to a room object.
+        // parameter takes address of pointer to a room object.
             void addRoom(Room* r){
                 if (totalRooms == 50)
                 {
@@ -317,142 +317,110 @@ class Hotel{
 };
    
 
-int main() {
-
-    cout << "========== HOTEL ROOM BOOKING SYSTEM ==========\n";
-
-    // TEST 1: Create objects
-    cout << "\nTEST 1: ROOM CREATION\n";
-
+int main()
+{
+    // Creating room objects
     Room r(101, 1000);
     ACRoom ac(102, 1000, 200);
     suiteRoom sr(103, 1000, 200, 500);
 
+    // Creating hotel object
     Hotel h1;
 
+    // Adding rooms to hotel
     h1.addRoom(&r);
     h1.addRoom(&ac);
     h1.addRoom(&sr);
 
-    cout << "Three rooms registered successfully.\n";
+    int choice;
+    int roomNumber;
+    int nights;
 
+    // Menu-driven system
+    while (true)
+    {
+        cout << "\n========== HOTEL ROOM BOOKING SYSTEM ==========\n";
+        cout << "1. Display All Rooms\n";
+        cout << "2. Book a Room\n";
+        cout << "3. Checkout\n";
+        cout << "4. Find a Room\n";
+        cout << "5. Release a Room\n";
+        cout << "0. Exit\n";
 
-    // TEST 2: Display all rooms
-    cout << "\nTEST 2: DISPLAY ALL ROOMS\n";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
 
-    h1.displayAllRooms();
+        switch (choice)
+        {
+            case 1:
+                h1.displayAllRooms();
+                break;
 
+            case 2:
+            {
+                Guest g;
 
-    // TEST 3: Find room
-    cout << "\nTEST 3: FIND ROOM\n";
+                cout << "\nEnter Guest Details:\n";
+                g.inputGuestDetails();
 
-    Room* found = h1.findRoom(102);
+                cout << "Enter Room Number: ";
+                cin >> roomNumber;
 
-    if (found != nullptr) {
-        cout << "Room found successfully.\n";
-        found->displayRoom();
+                h1.bookRoom(roomNumber, g);
+                break;
+            }
+
+            case 3:
+                cout << "Enter Room Number: ";
+                cin >> roomNumber;
+
+                cout << "Enter Number of Nights: ";
+                cin >> nights;
+
+                try
+                {
+                    h1.checkout(roomNumber, nights);
+                }
+                catch (invalid_argument &e)
+                {
+                    cout << "Error: " << e.what() << endl;
+                }
+                break;
+
+            case 4:
+            {
+                cout << "Enter Room Number: ";
+                cin >> roomNumber;
+
+                Room* found = h1.findRoom(roomNumber);
+
+                if (found != nullptr)
+                {
+                    cout << "\nRoom Found!\n";
+                    found->displayRoom();
+                }
+                else
+                {
+                    cout << "\nRoom Not Found!\n";
+                }
+                break;
+            }
+
+            case 5:
+                cout << "Enter Room Number: ";
+                cin >> roomNumber;
+
+                h1.releaseRoom(roomNumber);
+                break;
+
+            case 0:
+                cout << "\nThank you for using our system!\n";
+                return 0;
+
+            default:
+                cout << "\nInvalid choice! Please try again.\n";
+        }
     }
-    else {
-        cout << "Room not found.\n";
-    }
-
-
-    // TEST 4: Tariff calculation
-    cout << "\nTEST 4: TARIFF CALCULATION\n";
-
-    cout << "Normal Room (3 nights): Rs. "
-         << r.calculateTariff(3) << endl;
-
-    cout << "AC Room (3 nights): Rs. "
-         << ac.calculateTariff(3) << endl;
-
-    cout << "Suite Room (3 nights): Rs. "
-         << sr.calculateTariff(3) << endl;
-
-
-    // TEST 5: Runtime polymorphism
-    cout << "\nTEST 5: RUNTIME POLYMORPHISM\n";
-
-    Room* roomList[3] = {&r, &ac, &sr};
-
-    for (int i = 0; i < 3; i++) {
-        cout << "Room " << roomList[i]->getRoomNo()
-             << " (2 nights): Rs. "
-             << roomList[i]->calculateTariff(2) << endl;
-    }
-
-
-    // TEST 6: Guest creation
-    cout << "\nTEST 6: GUEST DETAILS\n";
-
-    Guest g1(201, "Rahul", "9876543210");
-
-    g1.displayDetails();
-
-
-    // TEST 7: Book room
-    cout << "\nTEST 7: ROOM BOOKING\n";
-
-    h1.bookRoom(102, g1);
-
-    h1.displayAllRooms();
-
-
-    // TEST 8: Duplicate booking
-    cout << "\nTEST 8: DUPLICATE BOOKING\n";
-
-    h1.bookRoom(102, g1);
-
-
-    // TEST 9: Invalid room booking
-    cout << "\nTEST 9: INVALID ROOM BOOKING\n";
-
-    h1.bookRoom(999, g1);
-
-
-    // TEST 10: Checkout and invoice
-    cout << "\nTEST 10: CHECKOUT AND BILLING\n";
-
-    try {
-        h1.checkout(102, 3);
-    }
-    catch (const invalid_argument& e) {
-        cout << "Exception caught: " << e.what() << endl;
-    }
-
-
-    // TEST 11: Repeated checkout
-    cout << "\nTEST 11: REPEATED CHECKOUT\n";
-
-    h1.checkout(102, 3);
-
-
-    // TEST 12: Exception handling
-    cout << "\nTEST 12: INVALID NIGHT INPUT\n";
-
-    try {
-        h1.checkout(103, 0);
-    }
-    catch (const invalid_argument& e) {
-        cout << "Exception caught: " << e.what() << endl;
-    }
-
-
-    // TEST 13: Release room
-    cout << "\nTEST 13: ROOM RELEASE\n";
-
-    h1.bookRoom(101, g1);
-    h1.releaseRoom(101);
-
-
-    // TEST 14: Final room status
-    cout << "\nTEST 14: FINAL ROOM STATUS\n";
-
-    h1.displayAllRooms();
-
-
-    cout << "\n========== ALL TESTS COMPLETED ==========\n";
 
     return 0;
 }
-

@@ -1,3 +1,6 @@
 Room: 102, Nights: 3, Charges: 3600, GST: 180, Total: 3780
 Room: 102, Nights: 3, Charges: 3600, GST: 180, Total: 3780
 Room: 102, Nights: 3, Charges: 3600, GST: 180, Total: 3780
+Room: 102, Nights: 3, Charges: 3600, GST: 180, Total: 3780
+Room: 102, Nights: 3, Charges: 3600, GST: 180, Total: 3780
+Room: 102, Nights: 3, Charges: 3600, GST: 180, Total: 3780
