@@ -33,7 +33,7 @@ class Guest{
            cout<<"Enter guest Name: \n";
            cin>>guestName;
 
-           cout<<"Enter Phone Number: ";
+           cout<<"Enter Phone Number: \n";
            cin>>phone;
         }
 
@@ -363,7 +363,7 @@ int main()
                 cout << "\nEnter Guest Details:\n";
                 g.inputGuestDetails();
 
-                cout << "Enter Room Number: ";
+                cout << "Enter Room Number: \n";
                 cin >> roomNumber;
 
                 h1.bookRoom(roomNumber, g);
@@ -371,10 +371,10 @@ int main()
             }
 
             case 3:
-                cout << "Enter Room Number: ";
+                cout << "Enter Room Number: \n";
                 cin >> roomNumber;
 
-                cout << "Enter Number of Nights: ";
+                cout << "Enter Number of Nights: \n";
                 cin >> nights;
 
                 try
@@ -389,7 +389,7 @@ int main()
 
             case 4:
             {
-                cout << "Enter Room Number: ";
+                cout << "Enter Room Number: \n";
                 cin >> roomNumber;
 
                 Room* found = h1.findRoom(roomNumber);
@@ -407,7 +407,7 @@ int main()
             }
 
             case 5:
-                cout << "Enter Room Number: ";
+                cout << "Enter Room Number: \n";
                 cin >> roomNumber;
 
                 h1.releaseRoom(roomNumber);

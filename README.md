@@ -17,6 +17,36 @@ The project manages hotel rooms, guest bookings, room-specific tariff calculatio
 - Save checkout records to `bookings.txt`.
 - Handle invalid booking-night input using C++ exception handling.
 
+
+## Limitations
+
+The current version of the Hotel Room Booking System is designed as a basic console-based application for demonstrating Object-Oriented Programming concepts. It has the following limitations:
+
+- **Limited Room Inventory:** Only three rooms are currently registered in the system. The hotel supports a maximum capacity of 50 room pointers, but rooms cannot be added dynamically through the menu.
+
+- **Guest Name Input:** The current input method accepts only single-word guest names. Names containing spaces are not supported.
+
+- **Basic Input Validation:** Input validation is limited. Non-numeric input in numeric fields may cause unexpected program behaviour.
+
+- **Limited Data Persistence:** Booking summaries are stored in a text file (`bookings.txt`), but previous booking records are not loaded when the application restarts. Room availability and guest information are maintained only during the current execution.
+
+- **Basic Guest Management:** The system stores only guest ID, name, and phone number. It does not provide a separate guest database or guest record management functionality.
+
+- **No Date-Based Reservations:** The system calculates room charges based on the number of nights but does not manage check-in dates, check-out dates, or future reservations.
+
+- **Fixed Tax Rate:** A GST rate of 5% is used for demonstration purposes and cannot be configured by the user.
+
+- **Limited Room Management:** Users cannot dynamically add, modify, or remove room details through the application menu.
+
+- **Basic Billing:** Invoices are displayed in the console and booking summaries are stored in a text file. PDF invoice generation is not supported.
+
+- **Single-User Application:** The system is designed for a single user and does not support simultaneous access by multiple users.
+
+## Future Improvements
+
+These limitations can be addressed in future versions by introducing database integration, improved input validation, dynamic room management, date-based reservations, configurable billing, and a graphical user interface.
+
+
 ## Room Categories and Tariff Rules
 
 | Room type | Tariff calculation |
